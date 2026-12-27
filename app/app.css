@@ -1,15 +1,20 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/typography.css";
+@import "./styles/animations.css";
+@import "./styles/globals.css";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
-
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-muted: var(--color-muted);
+  --color-white: var(--color-white);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-funny: var(--font-funny);
+  --font-sarcastic: var(--font-sarcastic);
+  --font-serious: var(--font-serious);
 }

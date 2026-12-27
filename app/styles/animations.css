@@ -1,0 +1,72 @@
+/* Lightweight CSS keyframes & reduced-motion safeguards */
+
+@keyframes editorial-pulse-subtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes editorial-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-0.6deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(0.6deg);
+  }
+  60% {
+    transform: translateX(-4px) rotate(-0.4deg);
+  }
+  80% {
+    transform: translateX(3px) rotate(0.3deg);
+  }
+}
+
+/* Marker highlight subtle organic tilt helpers */
+.highlight-mark {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.16em;
+  margin-inline: -0.04em;
+  border-radius: 0.18em 0.34em 0.16em 0.28em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  isolation: isolate;
+}
+
+.highlight-mark-bg {
+  position: absolute;
+  inset: 0.04em -0.04em 0.02em -0.04em;
+  z-index: -1;
+  border-radius: 0.22em 0.38em 0.18em 0.3em;
+  transform-origin: left center;
+  transform: rotate(-0.8deg);
+  pointer-events: none;
+}
+
+.highlight-mark-bg--alt {
+  border-radius: 0.34em 0.18em 0.32em 0.2em;
+  transform: rotate(0.7deg);
+}
+
+/* Respect user reduced-motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

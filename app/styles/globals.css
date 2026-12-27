@@ -1,0 +1,60 @@
+/* Base document styles — mobile-first, no horizontal overflow, light editorial canvas */
+
+html {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  color-scheme: light;
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background-color: var(--color-secondary);
+  color: var(--color-foreground);
+}
+
+/* Accessible focus ring matching the electric blue identity */
+:focus-visible {
+  outline: 2.5px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Prevent accidental selection on decorative SVG marks */
+.decoration-layer {
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+/* Subtle paper grain hint — extremely faint, non-gradient, organic */
+.editorial-surface {
+  background-color: var(--color-background);
+  background-image: radial-gradient(
+    rgba(23, 36, 59, 0.032) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 22px 22px;
+}
+
+/* Touch-friendly tap defaults */
+button,
+a {
+  -webkit-tap-highlight-color: rgba(57, 120, 232, 0.14);
+}
